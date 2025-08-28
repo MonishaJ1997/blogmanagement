@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ object.title }}</h2>
+  <p>By {{ object.author }} on {{ object.created_at|date:"F d, Y" }}</p>
+  <p>{{ object.content }}</p>
+
+  {% if user == object.author %}
+    <a href="{% url 'post-update' object.id %}">Edit</a> |
+    <a href="{% url 'post-delete' object.id %}">Delete</a>
+  {% endif %}
+{% endblock %}

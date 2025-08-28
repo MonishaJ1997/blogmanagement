@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>All Posts</h2>
+  {% for post in posts %}
+    <article>
+      <h3><a href="{% url 'post-detail' post.id %}">{{ post.title }}</a></h3>
+      <p>By {{ post.author }} on {{ post.created_at|date:"F d, Y" }}</p>
+      <p>{{ post.content|slice:":100" }}...</p>
+    </article>
+  {% empty %}
+    <p>No posts yet.</p>
+  {% endfor %}
+{% endblock %}
